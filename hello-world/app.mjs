@@ -7,6 +7,7 @@ export const lambdaHandler = async (event, context) => {
       statusCode: 200,
       body: JSON.stringify({
         message: 'hello my friend',   // changed from 'hello world' (Module 4)
+        // Ryan Briggs
       })
     };
 
