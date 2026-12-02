@@ -34,19 +34,23 @@ permissions:
   id-token: write
   contents: read
 jobs:
-  # ---- FIXED: unit test job (removed the accidentally duplicated "- run: |" line) ----
+  # ---- Unit test job (edited for the workshop) ----
   test:
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
+      # Install Node 24 on the runner so tests run on the same version as the Lambda runtime
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
       - run: |
           # trigger the tests here
           echo 'Running unit tests'
           cd hello-world     # function folder (where package.json lives)
           npm install        # install mocha/chai on the GitHub runner
           npm run test       # run tests/unit/test-handler.mjs
-  # ---- end of fixed section; everything below is unchanged from SAM's generated file ----
+  # ---- everything below is unchanged from SAM's generated file ----
 
   delete-feature:
     if: startsWith(github.event.ref, 'feature') && github.event_name == 'delete'
